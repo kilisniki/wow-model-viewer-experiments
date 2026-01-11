@@ -10607,11 +10607,20 @@
         , n = s.c.i - s.a
         , a = 0
         , o = null;
+      // RETURN POINT TO THE FIRST FRAME: This block calls zh() for the transition animation
+      // When n (remaining time) is negative, zh(a - n, o.i) returns the time back to the start
+      // Commented out to prevent returning to the first frame
+      /*
       if (r.e > -1 && (o = i.x[r.e],
         a = o.j),
         a > 0 && n < a ? (r.a = zh(a - n, o.i),
           t.f = n / a) : t.f = 1,
         t.d > 0) {
+      */
+
+      // Instead, simply set t.f = 1 (no crossfade at the end)
+      t.f = 1;
+      if (t.d > 0) {
         let i = e / 1e3;
         t.b.a += e,
           t.d -= i / this.Q.crossFadeDuration
