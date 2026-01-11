@@ -8,7 +8,11 @@ class WowModelViewer extends ZamModelViewer {
      * @returns {Array.<string>}
      */
     getListAnimations() {
-        return [...new Set(this.renderer.actors[0].h.P.Q.map(e => e.l))]
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.k || !actor.c.k.x) {
+            return []
+        }
+        return [...new Set(actor.c.k.x.map(e => e.l))]
     }
 
     /**
