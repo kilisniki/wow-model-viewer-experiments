@@ -8,7 +8,11 @@ class WowModelViewer extends ZamModelViewer {
      * @returns {Array.<string>}
      */
     getListAnimations() {
-        return [...new Set(this.renderer.actors[0].h.P.Q.map(e => e.l))]
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.k || !actor.c.k.x) {
+            return []
+        }
+        return [...new Set(actor.c.k.x.map(e => e.l))]
     }
 
     /**
@@ -65,6 +69,92 @@ class WowModelViewer extends ZamModelViewer {
      */
     getZenith() {
         return this.renderer.zenith
+    }
+
+    /**
+     * Получить длительность анимации по имени (в миллисекундах)
+     * @param {string} animationName - название анимации
+     * @param {number} [variation=0] - вариация анимации (по умолчанию 0)
+     * @return {number} длительность в миллисекундах, или 0 если анимация не найдена
+     */
+    getAnimationDuration(animationName, variation = 0) {
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.k || !actor.c.k.x) {
+            return 0
+        }
+
+        // Ищем анимацию по имени и вариации
+        const anim = actor.c.k.x.find(a => a.l === animationName && a.a === variation)
+        return anim ? anim.i : 0
+    }
+
+    /**
+     * Получить длительность текущей проигрываемой анимации (в миллисекундах)
+     * @return {number} длительность в миллисекундах, или 0 если анимация не активна
+     */
+    getCurrentAnimationDuration() {
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.m || !actor.c.m.c || !actor.c.m.c.c) {
+            return 0
+        }
+
+        // Возвращаем длительность текущей анимации
+        return actor.c.m.c.c.i || 0
+    }
+
+    /**
+     * Получить текущее время анимации (в миллисекундах)
+     * @return {number} текущее время воспроизведения в миллисекундах
+     */
+    getCurrentAnimationTime() {
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.m || !actor.c.m.c) {
+            return 0
+        }
+
+        // Возвращаем текущее время анимации
+        return actor.c.m.c.a || 0
+    }
+
+    /**
+     * Получить список всех анимаций с их длительностями
+     * @return {Array<{name: string, duration: number, variation: number, id: number}>}
+     */
+    getAllAnimationDurations() {
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.k || !actor.c.k.x) {
+            return []
+        }
+
+        // Возвращаем массив объектов с информацией о каждой анимации
+        return actor.c.k.x.map(anim => ({
+            name: anim.l,           // название анимации
+            duration: anim.i,       // длительность в миллисекундах
+            variation: anim.a,      // вариация анимации
+            id: anim.m              // ID анимации
+        }))
+    }
+
+    /**
+     * Получить информацию о текущей анимации
+     * @return {{name: string, duration: number, currentTime: number, progress: number} | null}
+     */
+    getCurrentAnimationInfo() {
+        const actor = this.renderer.actors[0]
+        if (!actor || !actor.c || !actor.c.m || !actor.c.m.c) {
+            return null
+        }
+
+        const duration = this.getCurrentAnimationDuration()
+        const currentTime = this.getCurrentAnimationTime()
+        const currentAnim = actor.c.m.c.c
+
+        return {
+            name: currentAnim ? currentAnim.l : '',     // название текущей анимации
+            duration: duration,                          // длительность в миллисекундах
+            currentTime: currentTime,                    // текущее время в миллисекундах
+            progress: duration > 0 ? (currentTime / duration) : 0  // прогресс от 0 до 1
+        }
     }
 
     /**
