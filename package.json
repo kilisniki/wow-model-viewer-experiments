@@ -1,7 +1,6 @@
-
 {
   "name": "wow-model-viewer-experiments",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "Generate World of Warcraft 3D model with body parts customization and items. This package is a fork of https://miorey.github.io/wow-model-viewer/",
   "engines": {
     "node": ">=16.0.0 <19.0.0"
